@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --color-ink: #1F1812;
+  --color-ink-soft: #3B2E23;
+  --color-parchment: #EAE0C8;
+  --color-parchment-deep: #D8C9A8;
+  --color-ochre: #C49547;
+  --color-gold: #D6AB54;
+  --color-crimson: #8B3429;
+  --color-slate-blue: #425969;
+  --color-moss: #485B45;
+  --color-mist: #D5CCC0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #1C1611;
+  font-family: var(--font-serif);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aged cold-press watercolor paper texture inspired by the attached medieval sketches */
+.parchment-surface {
+  background-color: #EFE5CC;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 250, 236, 0.62) 0%, transparent 56%),
+    radial-gradient(ellipse at 82% 88%, rgba(140, 112, 72, 0.22) 0%, transparent 62%),
+    repeating-linear-gradient(
+      -38deg,
+      rgba(30, 23, 18, 0.024) 0px,
+      rgba(30, 23, 18, 0.024) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      52deg,
+      rgba(30, 23, 18, 0.012) 0px,
+      rgba(30, 23, 18, 0.012) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+}
+
+.parchment-dark {
+  background-color: #241C16;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(217, 167, 74, 0.1) 0%, transparent 65%),
+    repeating-linear-gradient(
+      -42deg,
+      rgba(239, 229, 204, 0.022) 0px,
+      rgba(239, 229, 204, 0.022) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+.woodcut-border {
+  border: 2px solid #241A13;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(196, 149, 71, 0.48),
+    inset 0 0 0 4px rgba(30, 23, 18, 0.18),
+    0 12px 32px rgba(12, 8, 5, 0.58);
+}
+
+.woodcut-border-gold {
+  border: 1.8px solid #C49547;
+  box-shadow:
+    inset 0 0 0 1px rgba(30, 23, 18, 0.72),
+    inset 0 0 0 3px rgba(196, 149, 71, 0.24),
+    0 10px 28px rgba(12, 8, 5, 0.56);
+}
+
+/* Smooth compositor-only animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInSlow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes curtainReveal {
+  0% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeInSlow 280ms ease-out forwards;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 2.2s ease-in-out infinite;
+}
+
+/* 3D card flip for Morvan's tarot table */
+.tarot-perspective {
+  perspective: 1100px;
+}
+
+.tarot-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-face-front {
+  transform: rotateY(180deg);
+}
+
+/* Custom thin scrollbar for parchment panels */
+.parchment-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(31, 24, 18, 0.08);
+}
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(102, 77, 46, 0.55);
+  border-radius: 2px;
+}
+
+/* Compact landscape adjustments for mobile phones in horizontal orientation */
+@media (max-height: 460px) {
+  .short-hide {
+    display: none !important;
+  }
+  .short-title-wrap {
+    padding: 0.75rem 1rem !important;
+    gap: 0.5rem !important;
+  }
+  .short-title-heading {
+    font-size: 1.55rem !important;
+    line-height: 1.1 !important;
+  }
+  .short-title-emblem {
+    width: 2.85rem !important;
+    height: 2.85rem !important;
+  }
+  .short-title-logo {
+    height: 4.75rem !important;
+  }
+  .short-title-btn {
+    padding: 0.5rem 0.9rem !important;
+    font-size: 0.72rem !important;
+    min-height: 38px;
+  }
+  .short-dialogue-panel {
+    max-height: 82dvh !important;
+    padding: 0.65rem 0.8rem !important;
+    gap: 0.5rem !important;
+  }
+  .short-prologue-bottom {
+    padding-top: 1.25rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+  .short-prologue-top {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+  .short-touch-bar {
+    bottom: 0.5rem !important;
+  }
+}
+
+@media (max-height: 340px) {
+  .ultra-short-hide {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-gentle-bob,
+  .tarot-card-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+}

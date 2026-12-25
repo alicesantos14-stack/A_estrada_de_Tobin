@@ -1,0 +1,6 @@
+{
+  "name": "A Estrada de Tobin",
+  "description": "RPG medieval de exploração lateral e escolhas em estética de xilogravura e tarot, com prólogo animado, 21 capítulos, rotas alternativas, Mesa de Morvan e múltiplos finais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
